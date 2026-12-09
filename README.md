@@ -1,70 +1,117 @@
-# Getting Started with Create React App
+<p align="center">
+  <img src="docs/banner.png" alt="Financely – personal finance tracker with charts and CSV import/export" width="100%" />
+</p>
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<h1 align="center">💰 Financely</h1>
 
-## Available Scripts
+<p align="center">
+  A personal finance tracker built with <b>React</b> and <b>Firebase</b>. Log income and expenses, see where your money goes with charts, and move your data in and out with CSV files.
+</p>
 
-In the project directory, you can run:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Firebase-Auth_%2B_Firestore-FFCA28?logo=firebase&logoColor=black" alt="Firebase" />
+  <img src="https://img.shields.io/badge/Ant_Design-5-0170FE?logo=antdesign&logoColor=white" alt="Ant Design" />
+</p>
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ✨ Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 🔐 **Authentication** – sign up / log in with email and password, or continue with **Google**
+- 📊 **Dashboard cards** – current balance, total income and total expenses (in ₹)
+- ➕ **Add income and expenses** through modal forms with name, amount, date and tag
+- 📈 **Analytics** – a **line chart** of transactions over time and a **pie chart** of spending by tag
+- 🔎 **Transactions table** – search by name, filter by income/expense, sort by date or amount
+- 📤 **Export to CSV** – download all transactions as `transactions.csv`
+- 📥 **Import from CSV** – bulk-add transactions from a file
+- ☁️ **Cloud storage** – every user's transactions are saved in Firestore under `users/{uid}/transactions`
+- 🔔 **Toast notifications** for success and error messages
 
-### `npm test`
+## 🛠️ Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Area          | Technology |
+| ------------- | ---------- |
+| Framework     | React 18 (Create React App), React Router 6 |
+| UI            | Ant Design 5, custom CSS |
+| Charts        | `@ant-design/charts` (Line, Pie) |
+| Auth & DB     | Firebase Authentication, Cloud Firestore, `react-firebase-hooks` |
+| CSV           | PapaParse |
+| Utilities     | Moment.js, React Toastify |
 
-### `npm run build`
+## 📂 Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+Financely--react/
+└── src/
+    ├── App.js                    # Routes: "/" (sign up / sign in) and "/dashboard"
+    ├── firebase.js               # Firebase app, auth, Firestore, Google provider
+    ├── pages/
+    │   ├── Signup.js
+    │   └── Dashboard.js          # Loads / adds transactions, totals
+    └── components/
+        ├── Header/
+        ├── signupsignin/         # Email + Google auth forms
+        ├── Cards/                # Balance, income, expense cards
+        ├── Modal/                # addIncome.js, addExpense.js
+        ├── Charts/               # Line + pie charts
+        ├── TransactionsTable/    # Search, filter, sort, CSV import/export
+        ├── NoTransactions.js
+        ├── Input/
+        └── Button/
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🚀 Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Prerequisites:** Node.js 18+ and npm.
 
-### `npm run eject`
+```bash
+# 1. Clone the repository
+git clone https://github.com/pranit9604/Financely--react.git
+cd Financely--react
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# 2. Install dependencies
+npm install
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# 3. Start the app
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Open **http://localhost:3000** in your browser.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Using your own Firebase project (optional)
 
-## Learn More
+1. Create a project in the [Firebase console](https://console.firebase.google.com/).
+2. Enable **Authentication → Email/Password** and **Google** sign-in.
+3. Create a **Cloud Firestore** database.
+4. Replace the `firebaseConfig` object in `src/firebase.js` with your project's config.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### CSV format for import
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Use the same columns as the exported file (a header row is required):
 
-### Code Splitting
+```csv
+name,type,tag,date,amount
+Salary,income,salary,2024-06-01,50000
+Groceries,expense,food,2024-06-03,1800
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Available scripts
 
-### Analyzing the Bundle Size
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm start`     | Run the app in development mode  |
+| `npm test`      | Run tests in watch mode          |
+| `npm run build` | Build the app for production     |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🗺️ Roadmap
 
-### Making a Progressive Web App
+- [ ] Make the **Reset Balance** button clear all transactions
+- [ ] Edit and delete individual transactions
+- [ ] Monthly budgets and alerts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 👤 Author
 
-### Advanced Configuration
+**Pranit Kakan** – [@pranit9604](https://github.com/pranit9604)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you like this project, please give it a ⭐!
